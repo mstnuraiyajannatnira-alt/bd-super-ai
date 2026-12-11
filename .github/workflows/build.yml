@@ -11,11 +11,10 @@ jobs:
           channel: 'stable'
       - name: Build APK
         run: |
+          if [ -f "bd-super-ai/pubspec.yaml" ]; then cd bd-super-ai; fi
           cp lib/main.dart /tmp/main.dart
           cp pubspec.yaml /tmp/pubspec.yaml
-          if [ ! -d "android" ]; then
-            flutter create --project-name bd_super_ai .
-          fi
+          if [ ! -d "android" ]; then flutter create --project-name bd_super_ai .; fi
           cp /tmp/main.dart lib/main.dart
           cp /tmp/pubspec.yaml pubspec.yaml
           flutter pub get
@@ -24,4 +23,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: BD-Super-AI-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            bd-super-ai/build/app/outputs/flutter-apk/app-release.apk
