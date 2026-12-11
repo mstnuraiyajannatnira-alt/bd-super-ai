@@ -33,6 +33,11 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> authenticate() async {
     try {
+      bool canCheck = await auth.canCheckBiometrics;
+      if (!canCheck) {
+        setState(() => text = "No Fingerprint Sensor");
+        return;
+      }
       bool didAuth = await auth.authenticate(
         localizedReason: 'Unlock BD Super AI',
         options: const AuthenticationOptions(biometricOnly: false),
@@ -69,7 +74,7 @@ class _HomePageState extends State<HomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.face, size: 100, color: Colors.purple),
+            const Icon(Icons.fingerprint, size: 100, color: Colors.purple),
             const SizedBox(height: 20),
             Padding(
               padding: const EdgeInsets.all(20),
@@ -85,9 +90,8 @@ class _HomePageState extends State<HomePage> {
             ElevatedButton.icon(
               onPressed: speak,
               icon: const Icon(Icons.volume_up),
-              label: const Text("Speak Text"),
+              label: const Text("Play Voice"),
             ),
-            if (isListening) const Icon(Icons.mic, color: Colors.red, size: 40),
           ],
         ),
       ),
