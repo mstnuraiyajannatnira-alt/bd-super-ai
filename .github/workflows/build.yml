@@ -1,4 +1,4 @@
-name: Build APK
+cname: Build APK
 on: [push]
 jobs:
   build:
@@ -11,9 +11,13 @@ jobs:
           channel: 'stable'
       - name: Build APK
         run: |
+          cp lib/main.dart /tmp/main.dart
+          cp pubspec.yaml /tmp/pubspec.yaml
           if [ ! -d "android" ]; then
             flutter create --project-name bd_super_ai .
           fi
+          cp /tmp/main.dart lib/main.dart
+          cp /tmp/pubspec.yaml pubspec.yaml
           flutter pub get
           flutter build apk --release
       - name: Upload APK
