@@ -23,8 +23,11 @@ jobs:
           flutter create --project-name bd_super_ai .
           cp /tmp/main.dart lib/main.dart
           cp /tmp/pubspec.yaml pubspec.yaml
+          # Kotlin 2.2.0 Fix
+          sed -i "s/ext.kotlin_version.*/ext.kotlin_version = '2.2.0'/" android/build.gradle || true
+          sed -i "s/id \"org.jetbrains.kotlin.android\" version.*/id \"org.jetbrains.kotlin.android\" version \"2.2.0\" apply false/" android/settings.gradle || true
           flutter pub get
-          flutter build apk --release
+          flutter build apk --release --verbose
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
