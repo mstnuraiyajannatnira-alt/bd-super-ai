@@ -1,20 +1,16 @@
 name: bd_super_ai
-description: BD Super AI - Personal Voice Assistant
+description: BD Super AI
 publish_to: 'none'
 version: 1.0.0+1
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: ">=3.0.0 <4.0.0"
 dependencies:
   flutter:
     sdk: flutter
+  cupertino_icons: ^1.0.6
   local_auth: ^2.1.8
-  speech_to_text: ^6.9.0
-  flutter_tts: ^4.0.2
-  flutter_secure_storage: ^9.0.0
-  permission_handler: ^11.3.0
-dev_dependencies:
-  flutter_test:
-    sdk: flutter
-  flutter_lints: ^3.0.0
+  speech_to_text: ^7.4.0
+  flutter_tts: ^4.2.0
+  permission_handler: ^11.3.1
 flutter:
   uses-material-design: true
